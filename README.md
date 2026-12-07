@@ -165,7 +165,8 @@ To avoid manual CLI intervention during disaster recovery events, these `oc appl
     state: present
     definition: "{{ lookup('kubernetes.core.kustomize', dir='dr-gitops/overlays/site-b-metro') }}"
 ```
-```
+
+---
 
 ## Sources
 
