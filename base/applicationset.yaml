@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: production-workload-appset
+spec:
+  generators:
+    - clusterDecisionResource:
+        configMapRef: acm-placement
+        labelSelector:
+          matchLabels:
+            cluster.open-cluster-management.io/placement: production-workload-placement
+        requeueAfterSeconds: 30
+  template:
+    metadata:
+      name: 'production-workload-{{name}}'
+    spec:
+      project: default
+      source:
+        repoURL: 'https://github.com/example-org/production-app-gitops.git'
+        targetRevision: main
+        path: overlays/production
+      destination:
+        namespace: production-app
+        server: '{{server}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+
